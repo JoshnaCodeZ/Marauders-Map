@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marauders Map | Campus Navigator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span>✦</span> MARAUDERS MAP
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Find Staff</a>
+            <a href="#">Appointments</a>
+            <a href="#">No Due</a>
+        </nav>
+        <button
+            class="login-btn"
+            id="loginButton"
+            onclick="showLogin()">
+            Staff Login
+        </button>
+    </header>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <p class="subtitle">YOUR CAMPUS, REIMAGINED</p>
+            <h1>
+                Mischief Managed.<br>
+                <span>Staff Found.</span>
+            </h1>
+            <p class="description">
+                Find your faculty, discover their availability
+                and navigate your campus with ease.
+            </p>
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="staffSearch"
+                    placeholder="Search staff by name or department..."
+                >
+                <button onclick="searchStaff()">Search</button>
+            </div>
+        </section>
+        <!-- Staff Availability Section -->
+        <section class="availability-section">
+            <div class="section-heading">
+                <h2>Staff Availability</h2>
+                <p>Update your current availability</p>
+            </div>
+            <div class="availability-panel">
+                <label for="staffId">Staff ID</label>
+                <input
+                    type="text"
+                    id="staffId"
+                    placeholder="Enter your Staff ID"
+                >
+                <label for="staffStatus">Your Availability</label>
+                <select id="staffStatus">
+                    <option value="Available">Available</option>
+                    <option value="Busy">Busy</option>
+                    <option value="Unavailable">Unavailable</option>
+                </select>
+                <label for="expiryTime">Status Duration</label>
+                <select id="expiryTime">
+                    <option value="30">30 Minutes</option>
+                    <option value="60" selected>1 Hour</option>
+                    <option value="120">2 Hours</option>
+                    <option value="240">4 Hours</option>
+                    <option value="480">8 Hours</option>
+                </select>
+                <button onclick="updateAvailability()">
+                    Update Availability
+                </button>
+                <p id="updateMessage"></p>
+            </div>
+        </section>
+        <!-- Campus Directory -->
+        <section class="dashboard">
+            <div class="section-heading">
+                <h2>Campus Directory</h2>
+                <p>Find your faculty members</p>
+            </div>
+            <div class="staff-container" id="staffContainer">
+                <!-- Staff cards will appear here -->
+            </div>
+        </section>
+        <!-- Campus Map -->
+        <section class="map-section">
+            <h2>Explore Your Campus</h2>
+            <div class="map-placeholder">
+                <span>✧</span>
+                <h3>The Marauders Map</h3>
+                <p>
+                    Your interactive campus map will appear here.
+                </p>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer>
+        <p>✦ I solemnly swear that I am up to no good. ✦</p>
+        <p>Marauders Map © 2026</p>
+    </footer>
+    <!-- Staff Login Modal -->
+    <div id="loginModal" class="login-modal">
+        <div class="login-box">
+            <h2>Staff Login</h2>
+            <label for="loginStaffId">Staff ID</label>
+            <input
+                type="text"
+                id="loginStaffId"
+                placeholder="Enter Staff ID"
+            >
+            <label for="loginPassword">Password</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter password"
+            >
+            <button onclick="loginStaff()">Login</button>
+            <button onclick="closeLogin()">Cancel</button>
+            <p id="loginMessage"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

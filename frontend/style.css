@@ -1,0 +1,359 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #171510;
+    color: #eee3c9;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    border-bottom: 1px solid #4c402b;
+    background: #1e1a13;
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: #d7b875;
+}
+
+.logo span {
+    color: #e6c47b;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #c9bda2;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #e6c47b;
+}
+
+.login-btn {
+    background: transparent;
+    border: 1px solid #c9a96e;
+    color: #e6c47b;
+    padding: 10px 23px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 105px 20px 90px;
+    background:
+        radial-gradient(ellipse at center, #40321f 0%, #211b12 55%, #171510 100%);
+}
+
+.subtitle {
+    color: #c8a86b;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.3;
+    font-weight: 500;
+}
+
+.hero h1 span {
+    color: #d6b474;
+}
+
+.description {
+    margin: 25px auto 35px;
+    max-width: 530px;
+    color: #b8ac93;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    max-width: 570px;
+    margin: auto;
+    background: #f0e5cb;
+    padding: 6px;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 14px;
+    background: transparent;
+    color: #30271a;
+    min-width: 0;
+}
+
+.search-box button {
+    background: #87683a;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #a4844f;
+}
+
+/* STAFF DIRECTORY */
+
+.dashboard {
+    padding: 65px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2,
+.map-section h2 {
+    font-family: 'Cinzel', serif;
+    color: #d6b474;
+    font-size: 28px;
+}
+
+.section-heading p {
+    color: #a99c82;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.staff-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.staff-card {
+    background: #272116;
+    border: 1px solid #59472c;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.staff-card:hover {
+    transform: translateY(-5px);
+    border-color: #c9a96e;
+}
+
+.staff-card h3 {
+    font-family: 'Cinzel', serif;
+    color: #e0c38c;
+    margin-bottom: 12px;
+}
+
+.staff-card p {
+    color: #b7aa91;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.staff-card .status {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 12px;
+    border: 1px solid #8a7650;
+    color: #d6b474;
+    font-size: 11px;
+}
+
+/* CAMPUS MAP */
+
+.map-section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.map-placeholder {
+    margin-top: 30px;
+    min-height: 280px;
+    border: 1px dashed #92774a;
+    background:
+        linear-gradient(rgba(34, 27, 17, 0.88), rgba(34, 27, 17, 0.88)),
+        repeating-linear-gradient(
+            45deg,
+            #493a23,
+            #493a23 2px,
+            #2a2115 2px,
+            #2a2115 12px
+        );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.map-placeholder span {
+    font-size: 40px;
+    color: #d6b474;
+}
+
+.map-placeholder h3 {
+    font-family: 'Cinzel', serif;
+    color: #e0c38c;
+}
+
+.map-placeholder p {
+    color: #b7aa91;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #493c29;
+    padding: 30px;
+    text-align: center;
+    color: #b6a27d;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 75px 15px;
+    }
+
+    .dashboard {
+        padding: 45px 6%;
+    }
+
+    .search-box button {
+        padding: 12px;
+    }
+}
+
+/* STAFF AVAILABILITY SECTION */
+
+.availability-section {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 30px 20px;
+}
+
+.availability-section .section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.availability-section h2 {
+    color: #d7b875;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 10px;
+}
+
+.availability-panel {
+    max-width: 500px;
+    margin: auto;
+    padding: 30px;
+    background: #211c14;
+    border: 1px solid #8c7445;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.availability-panel label {
+    color: #d7b875;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.availability-panel input,
+.availability-panel select {
+    width: 100%;
+    padding: 12px;
+    background: #171510;
+    color: #eee3c9;
+    border: 1px solid #76613b;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.availability-panel button {
+    margin-top: 15px;
+    padding: 13px;
+    background: #d7b875;
+    color: #171510;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.availability-panel button:hover {
+    background: #f0d69a;
+    transform: translateY(-2px);
+}
+
+#updateMessage {
+    color: #d7b875;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* AVAILABILITY STATUS COLORS */
+
+.status-available {
+    color: #80d69a;
+}
+
+.status-busy {
+    color: #f0bb65;
+}
+
+.status-unavailable {
+    color: #e98282;
+}
+
+.status-unknown {
+    color: #aaa39a;
+}

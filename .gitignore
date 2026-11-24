@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Environment secrets
+.env
+
+# Local databases
+*.db
+*.sqlite3
+
+# Temporary files
+*.log
+.DS_Store
