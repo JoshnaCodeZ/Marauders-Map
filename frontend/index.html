@@ -7,17 +7,23 @@
     <title>Marauders Map | Campus Navigator</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+    <!-- Navigation Bar -->
     <header class="navbar">
         <div class="logo">
             <span>✦</span> MARAUDERS MAP
         </div>
+
         <nav>
-            <a href="#">Home</a>
-            <a href="#">Find Staff</a>
-            <a href="#">Appointments</a>
-            <a href="#">No Due</a>
+            <a href="#home">Home</a>
+            <a href="#directory">Find Staff</a>
+            <a href="#availability">Availability</a>
+            <a href="#appointments">Appointments</a>
+            <a href="#campus-map">Campus Map</a>
         </nav>
+
         <button
             class="login-btn"
             id="loginButton"
@@ -25,47 +31,66 @@
             Staff Login
         </button>
     </header>
+
+
     <main>
+
         <!-- Hero Section -->
-        <section class="hero">
+        <section class="hero" id="home">
+
             <p class="subtitle">YOUR CAMPUS, REIMAGINED</p>
+
             <h1>
                 Mischief Managed.<br>
                 <span>Staff Found.</span>
             </h1>
+
             <p class="description">
                 Find your faculty, discover their availability
                 and navigate your campus with ease.
             </p>
+
             <div class="search-box">
                 <input
                     type="text"
                     id="staffSearch"
                     placeholder="Search staff by name or department..."
                 >
+
                 <button onclick="searchStaff()">Search</button>
             </div>
+
         </section>
+
+
         <!-- Staff Availability Section -->
-        <section class="availability-section">
+        <section class="availability-section" id="availability">
+
             <div class="section-heading">
                 <h2>Staff Availability</h2>
                 <p>Update your current availability</p>
             </div>
+
             <div class="availability-panel">
+
                 <label for="staffId">Staff ID</label>
+
                 <input
                     type="text"
                     id="staffId"
                     placeholder="Enter your Staff ID"
                 >
+
                 <label for="staffStatus">Your Availability</label>
+
                 <select id="staffStatus">
                     <option value="Available">Available</option>
                     <option value="Busy">Busy</option>
                     <option value="Unavailable">Unavailable</option>
                 </select>
+
                 <label for="expiryTime">Status Duration</label>
+
                 <select id="expiryTime">
                     <option value="30">30 Minutes</option>
                     <option value="60" selected>1 Hour</option>
@@ -73,60 +98,176 @@
                     <option value="240">4 Hours</option>
                     <option value="480">8 Hours</option>
                 </select>
+
                 <button onclick="updateAvailability()">
                     Update Availability
                 </button>
+
                 <p id="updateMessage"></p>
+
             </div>
         </section>
+
+
+        <!-- Student Appointment Booking -->
+        <section class="appointment-section" id="appointments">
+
+            <div class="section-heading">
+                <h2>Book an Appointment</h2>
+                <p>Schedule a meeting with your faculty member</p>
+            </div>
+
+            <div class="appointment-panel">
+
+                <label for="studentName">Your Name</label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter your name"
+                >
+
+                <label for="studentEmail">Email Address</label>
+                
+                <input
+                    type="email"
+                    id="studentEmail"
+                    placeholder="Enter your email"
+                >
+
+                <label for="appointmentStaff">Select Faculty</label>
+
+                <select id="appointmentStaff">
+                    <option value="">Loading faculty...</option>
+                </select>
+
+                <label for="appointmentPurpose">Purpose</label>
+
+                <textarea
+                    id="appointmentPurpose"
+                    placeholder="Why do you need an appointment?"
+                ></textarea>
+
+                <label for="appointmentDate">Appointment Date</label>
+
+                <input
+                    type="date"
+                    id="appointmentDate"
+                >
+
+                <label for="appointmentTime">Appointment Time</label>
+
+                <input
+                    type="time"
+                    id="appointmentTime"
+                >
+
+                <button onclick="bookAppointment()">
+                    Request Appointment
+                </button>
+
+                <p id="appointmentMessage"></p>
+
+            </div>
+        </section>
+
+
         <!-- Campus Directory -->
-        <section class="dashboard">
+        <section class="dashboard" id="directory">
+
             <div class="section-heading">
                 <h2>Campus Directory</h2>
                 <p>Find your faculty members</p>
             </div>
+
             <div class="staff-container" id="staffContainer">
-                <!-- Staff cards will appear here -->
+                <!-- Staff cards loaded from backend -->
             </div>
+
         </section>
-        <!-- Campus Map -->
-        <section class="map-section">
+
+
+        <!-- Interactive Campus Map -->
+        <section class="map-section" id="campus-map">
+
             <h2>Explore Your Campus</h2>
-            <div class="map-placeholder">
-                <span>✧</span>
-                <h3>The Marauders Map</h3>
-                <p>
-                    Your interactive campus map will appear here.
-                </p>
+
+            <p>Choose a block to find your faculty members.</p>
+
+            <div class="campus-map">
+
+                <button onclick="showBlockStaff('Block A')">
+                    <span>🏛️</span>
+                    <strong>BLOCK A</strong>
+                    <small>Computer Science</small>
+                </button>
+
+                <button onclick="showBlockStaff('Block B')">
+                    <span>🏛️</span>
+                    <strong>BLOCK B</strong>
+                    <small>Information Technology</small>
+                </button>
+
+                <button onclick="showBlockStaff('Block C')">
+                    <span>🏛️</span>
+                    <strong>BLOCK C</strong>
+                    <small>Mathematics</small>
+                </button>
+
             </div>
+
+            <div id="mapResults"></div>
+
         </section>
+
     </main>
+
+
     <!-- Footer -->
     <footer>
+
         <p>✦ I solemnly swear that I am up to no good. ✦</p>
+
         <p>Marauders Map © 2026</p>
+
     </footer>
+
+
     <!-- Staff Login Modal -->
     <div id="loginModal" class="login-modal">
+
         <div class="login-box">
+
             <h2>Staff Login</h2>
+
             <label for="loginStaffId">Staff ID</label>
+
             <input
                 type="text"
                 id="loginStaffId"
                 placeholder="Enter Staff ID"
             >
+
             <label for="loginPassword">Password</label>
+
             <input
                 type="password"
                 id="loginPassword"
                 placeholder="Enter password"
             >
+
             <button onclick="loginStaff()">Login</button>
+
             <button onclick="closeLogin()">Cancel</button>
+
             <p id="loginMessage"></p>
+
         </div>
+
     </div>
+
+
     <script src="script.js"></script>
+
 </body>
 </html>
