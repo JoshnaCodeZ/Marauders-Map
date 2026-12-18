@@ -1,10 +1,7 @@
 fastapi
-uvicorn
-python-multipart
-python-jose[cryptography]
-passlib[bcrypt]
+uvicorn[standard]
+PyJWT
+pwdlib[argon2]
 opencv-python
-pyzbar
-numpy
+zxing-cpp
 qrcode[pil]
-Pillow

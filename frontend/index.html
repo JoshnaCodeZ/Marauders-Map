@@ -24,12 +24,7 @@
             <a href="#campus-map">Campus Map</a>
         </nav>
 
-        <button
-            class="login-btn"
-            id="loginButton"
-            onclick="showLogin()">
-            Staff Login
-        </button>
+        <button class="login-btn" id="loginButton" onclick="showLogin()">Staff Login</button>
     </header>
 
 
@@ -68,29 +63,17 @@
 
             <div class="section-heading">
                 <h2>Staff Availability</h2>
-                <p>Update your current availability</p>
+                <p>Live status updates from verified presence and staff check-ins</p>
             </div>
 
             <div class="availability-panel">
-
-                <label for="staffId">Staff ID</label>
-
-                <input
-                    type="text"
-                    id="staffId"
-                    placeholder="Enter your Staff ID"
-                >
-
                 <label for="staffStatus">Your Availability</label>
-
                 <select id="staffStatus">
                     <option value="Available">Available</option>
                     <option value="Busy">Busy</option>
                     <option value="Unavailable">Unavailable</option>
                 </select>
-
                 <label for="expiryTime">Status Duration</label>
-
                 <select id="expiryTime">
                     <option value="30">30 Minutes</option>
                     <option value="60" selected>1 Hour</option>
@@ -98,13 +81,20 @@
                     <option value="240">4 Hours</option>
                     <option value="480">8 Hours</option>
                 </select>
-
-                <button onclick="updateAvailability()">
-                    Update Availability
-                </button>
-
+                <button id="availabilityButton" onclick="updateAvailability()">Update Availability</button>
                 <p id="updateMessage"></p>
+                <p class="form-hint">Staff login is required. Manual Busy or Unavailable settings are not overridden by camera detections.</p>
+            </div>
+        </section>
 
+        <section class="staff-dashboard" id="staffDashboard" hidden>
+            <div class="section-heading">
+                <h2>Staff Dashboard</h2>
+                <p id="staffProfile">Loading your profile...</p>
+            </div>
+            <div id="staffAppointments" class="staff-appointments">
+                <h3>Appointment Requests</h3>
+                <p>Loading requests...</p>
             </div>
         </section>
 
@@ -136,7 +126,6 @@
                 >
 
                 <label for="appointmentStaff">Select Faculty</label>
-
                 <select id="appointmentStaff">
                     <option value="">Loading faculty...</option>
                 </select>
@@ -167,7 +156,16 @@
                 </button>
 
                 <p id="appointmentMessage"></p>
+            </div>
 
+            <div class="appointment-lookup">
+                <h3>Check a booking</h3>
+                <label for="lookupAppointmentId">Appointment ID</label>
+                <input id="lookupAppointmentId" type="number" min="1" placeholder="ID from your confirmation">
+                <label for="lookupStudentEmail">Booking email</label>
+                <input id="lookupStudentEmail" type="email" placeholder="Email used for the request">
+                <button onclick="checkAppointmentStatus()">View booking status</button>
+                <p id="studentAppointmentResult" aria-live="polite"></p>
             </div>
         </section>
 
@@ -178,6 +176,13 @@
             <div class="section-heading">
                 <h2>Campus Directory</h2>
                 <p>Find your faculty members</p>
+            </div>
+
+            <div class="directory-filters">
+                <label for="departmentFilter">Filter by department</label>
+                <select id="departmentFilter" onchange="filterStaff()">
+                    <option value="">All departments</option>
+                </select>
             </div>
 
             <div class="staff-container" id="staffContainer">
@@ -193,6 +198,7 @@
             <h2>Explore Your Campus</h2>
 
             <p>Choose a block to find your faculty members.</p>
+            <p><a href="https://www.srit.org/srittour/" target="_blank" rel="noopener noreferrer">Open the official SRIT virtual campus tour</a></p>
 
             <div class="campus-map">
 
